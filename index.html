@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cursed Ticket to Darkness - Хоррор игра</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark: #0a0a0a;
+            --red: #8b0000;
+            --blood: #660000;
+            --gray: #2a2a2a;
+            --light: #e0e0e0;
+            --gold: #b8860b;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .serif-font {
+            font-family: 'Cinzel', serif;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(rgba(10, 10, 10, 0.9), rgba(10, 10, 10, 0.7));
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid var(--blood);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            color: var(--red);
+            text-decoration: none;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--red);
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1531259683007-016a7b628fc3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1867&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            padding-top: 80px;
+        }
+        
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 5px rgba(0, 0, 0, 0.8);
+        }
+        
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--red);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: var(--blood);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Sections */
+        section {
+            padding: 100px 0;
+        }
+        
+        h2 {
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 60px;
+            color: var(--gold);
+            position: relative;
+        }
+        
+        h2:after {
+            content: '';
+            position: absolute;
+            width: 150px;
+            height: 3px;
+            background-color: var(--red);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* About Section */
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .about-text p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .about-media {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .media-placeholder {
+            background-color: var(--gray);
+            border: 1px solid var(--blood);
+            height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #aaa;
+            font-size: 1.1rem;
+        }
+        
+        .media-placeholder i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--red);
+        }
+        
+        /* Screenshots Section */
+        .screenshots-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .screenshot-item {
+            background-color: var(--gray);
+            border: 1px solid var(--blood);
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #aaa;
+            transition: transform 0.3s;
+        }
+        
+        .screenshot-item:hover {
+            transform: scale(1.03);
+        }
+        
+        /* Creators Section */
+        .creators-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+        
+        .creator-card {
+            background-color: var(--gray);
+            padding: 30px;
+            text-align: center;
+            border-radius: 5px;
+            border-top: 3px solid var(--red);
+        }
+        
+        .creator-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--gold);
+        }
+        
+        .creator-card p {
+            color: #aaa;
+        }
+        
+        /* Contacts Section */
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .contact-card {
+            background-color: var(--gray);
+            padding: 30px;
+            text-align: center;
+            border-radius: 5px;
+            transition: transform 0.3s;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .contact-card i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--red);
+        }
+        
+        .contact-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .contact-link {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 25px;
+            background-color: var(--dark);
+            color: var(--light);
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        
+        .contact-link:hover {
+            background-color: var(--red);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #050505;
+            padding: 50px 0 20px;
+            border-top: 1px solid var(--blood);
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            font-size: 2rem;
+            color: var(--red);
+            margin-bottom: 20px;
+        }
+        
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--red);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--gray);
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+            
+            h2 {
+                font-size: 2.4rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: rgba(10, 10, 10, 0.95);
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: all 0.3s;
+            }
+            
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            section {
+                padding: 70px 0;
+            }
+            
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo serif-font">CURSED TICKET</a>
+                
+                <div class="menu-toggle" id="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+                
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#about">О проекте</a></li>
+                    <li><a href="#screenshots">Скриншоты</a></li>
+                    <li><a href="#creators">Создатели</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="serif-font">CURSED TICKET TO DARKNESS</h1>
+                <p>Вы оказались на заброшенном вокзале, где каждый звук может стать вашим последним. Темнота скрывает ужасы, которые вы не сможете забыть. Сможете ли вы найти выход?</p>
+                <a href="#about" class="btn">Узнать больше</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="serif-font">О проекте</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Cursed Ticket to Darkness - это психологический хоррор с элементами выживания, где вы оказываетесь на таинственном вокзале, погруженном в вечную тьму.</p>
+                    <p>Исследуйте мрачные коридоры, заброшенные поезда и скрытые помещения, пытаясь разгадать тайну этого места. Но будьте осторожны - вы не одни. Из темноты доносятся жуткие звуки, а в тенях скрывается нечто, что охотится на вас.</p>
+                    <p>Игра создает неповторимую атмосферу страха благодаря реалистичной графике, динамическому звуку и продуманному геймплею. Ваша задача - выжить и найти способ покинуть этот проклятый вокзал.</p>
+                </div>
+                <div class="about-media">
+                    <div class="media-placeholder">
+                        <i class="fas fa-play-circle"></i>
+                        <p>Трейлер игры (будет добавлен позже)</p>
+                    </div>
+                    <div class="media-placeholder">
+                        <i class="fas fa-image"></i>
+                        <p>Концепт-арты и заставки (будут добавлены позже)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Screenshots Section -->
+    <section id="screenshots">
+        <div class="container">
+            <h2 class="serif-font">Скриншоты и арты</h2>
+            <div class="screenshots-grid">
+                <div class="screenshot-item">
+                    <i class="fas fa-image"></i>
+                    <p>Скриншот 1 (будет добавлен)</p>
+                </div>
+                <div class="screenshot-item">
+                    <i class="fas fa-image"></i>
+                    <p>Скриншот 2 (будет добавлен)</p>
+                </div>
+                <div class="screenshot-item">
+                    <i class="fas fa-image"></i>
+                    <p>Скриншот 3 (будет добавлен)</p>
+                </div>
+                <div class="screenshot-item">
+                    <i class="fas fa-image"></i>
+                    <p>Арт монстра (будет добавлен)</p>
+                </div>
+                <div class="screenshot-item">
+                    <i class="fas fa-image"></i>
+                    <p>Локация вокзала (будет добавлена)</p>
+                </div>
+                <div class="screenshot-item">
+                    <i class="fas fa-image"></i>
+                    <p>Интерфейс игры (будет добавлен)</p>
+                </div>
+                <div class="screenshot-item">
+                    <i class="fas fa-image"></i>
+                    <p>Скриншот 7 (будет добавлен)</p>
+                </div>
+                <div class="screenshot-item">
+                    <i class="fas fa-image"></i>
+                    <p>Скриншот 8 (будет добавлен)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Creators Section -->
+    <section id="creators">
+        <div class="container">
+            <h2 class="serif-font">Создатели</h2>
+            <div class="creators-grid">
+                <div class="creator-card">
+                    <h3>Darkhoney</h3>
+                    <p>Главный геймдизайнер и сценарист. Отвечает за общую концепцию игры, сюжет и механики.</p>
+                </div>
+                <div class="creator-card">
+                    <h3>Гора</h3>
+                    <p>Художник и 3D-моделлер. Создает визуальную составляющую: персонажей, монстров, окружение.</p>
+                </div>
+                <div class="creator-card">
+                    <h3>Daymor</h3>
+                    <p>Программист и звукорежиссер. Отвечает за реализацию геймплея и создание атмосферного звукового сопровождения.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacts Section -->
+    <section id="contacts">
+        <div class="container">
+            <h2 class="serif-font">Контакты</h2>
+            <div class="contacts-grid">
+                <div class="contact-card">
+                    <i class="fab fa-telegram"></i>
+                    <h3>Telegram Канал</h3>
+                    <p>Следите за последними новостями и обновлениями проекта</p>
+                    <a href="#" class="contact-link">Перейти (ссылка-заглушка)</a>
+                </div>
+                <div class="contact-card">
+                    <i class="fab fa-discord"></i>
+                    <h3>Discord Сервер</h3>
+                    <p>Присоединяйтесь к сообществу, обсуждайте игру с создателями</p>
+                    <a href="#" class="contact-link">Присоединиться (ссылка-заглушка)</a>
+                </div>
+                <div class="contact-card">
+                    <i class="fab fa-youtube"></i>
+                    <h3>YouTube Канал</h3>
+                    <p>Смотрите трейлеры, геймплей и разработку игры</p>
+                    <a href="#" class="contact-link">Подписаться (ссылка-заглушка)</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo serif-font">CURSED TICKET</div>
+                    <p>Хоррор игра от независимой студии</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#about">О проекте</a>
+                    <a href="#screenshots">Скриншоты</a>
+                    <a href="#creators">Создатели</a>
+                    <a href="#contacts">Контакты</a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Cursed Ticket to Darkness. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu').addEventListener('click', function() {
+            document.getElementById('nav-links').classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('nav-links').classList.remove('active');
+            });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Add some interactivity to screenshot placeholders
+        document.querySelectorAll('.screenshot-item').forEach(item => {
+            item.addEventListener('click', function() {
+                this.style.borderColor = 'var(--red)';
+                setTimeout(() => {
+                    this.style.borderColor = 'var(--blood)';
+                }, 500);
+            });
+        });
+    </script>
+</body>
+</html>
